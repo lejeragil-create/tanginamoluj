@@ -1,0 +1,404 @@
+[
+  {
+    "model": "payroll.deductionrule",
+    "pk": 1,
+    "fields": {
+      "code": "philhealth_rate",
+      "label": "PhilHealth Rate",
+      "value": "0.0275",
+      "description": "Employee share of PhilHealth contribution (percentage)."
+    }
+  },
+  {
+    "model": "payroll.deductionrule",
+    "pk": 2,
+    "fields": {
+      "code": "pagibig_rate",
+      "label": "Pag-IBIG Rate",
+      "value": "0.0100",
+      "description": "Employee share of Pag-IBIG contribution (percentage)."
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 1,
+    "fields": {
+      "min_salary": "0.00",
+      "max_salary": "3250.00",
+      "employee_share": "135.00",
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 2,
+    "fields": {
+      "min_salary": "3250.01",
+      "max_salary": "3750.00",
+      "employee_share": "157.50",
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 3,
+    "fields": {
+      "min_salary": "3750.01",
+      "max_salary": "4250.00",
+      "employee_share": "180.00",
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 4,
+    "fields": {
+      "min_salary": "4250.01",
+      "max_salary": "4750.00",
+      "employee_share": "202.50",
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 5,
+    "fields": {
+      "min_salary": "4750.01",
+      "max_salary": "5250.00",
+      "employee_share": "225.00",
+      "sort_order": 5
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 6,
+    "fields": {
+      "min_salary": "5250.01",
+      "max_salary": "5750.00",
+      "employee_share": "247.50",
+      "sort_order": 6
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 7,
+    "fields": {
+      "min_salary": "5750.01",
+      "max_salary": "6250.00",
+      "employee_share": "270.00",
+      "sort_order": 7
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 8,
+    "fields": {
+      "min_salary": "6250.01",
+      "max_salary": "6750.00",
+      "employee_share": "292.50",
+      "sort_order": 8
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 9,
+    "fields": {
+      "min_salary": "6750.01",
+      "max_salary": "7250.00",
+      "employee_share": "315.00",
+      "sort_order": 9
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 10,
+    "fields": {
+      "min_salary": "7250.01",
+      "max_salary": "7750.00",
+      "employee_share": "337.50",
+      "sort_order": 10
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 11,
+    "fields": {
+      "min_salary": "7750.01",
+      "max_salary": "8250.00",
+      "employee_share": "360.00",
+      "sort_order": 11
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 12,
+    "fields": {
+      "min_salary": "8250.01",
+      "max_salary": "8750.00",
+      "employee_share": "382.50",
+      "sort_order": 12
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 13,
+    "fields": {
+      "min_salary": "8750.01",
+      "max_salary": "9250.00",
+      "employee_share": "405.00",
+      "sort_order": 13
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 14,
+    "fields": {
+      "min_salary": "9250.01",
+      "max_salary": "9750.00",
+      "employee_share": "427.50",
+      "sort_order": 14
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 15,
+    "fields": {
+      "min_salary": "9750.01",
+      "max_salary": "10250.00",
+      "employee_share": "450.00",
+      "sort_order": 15
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 16,
+    "fields": {
+      "min_salary": "10250.01",
+      "max_salary": "10750.00",
+      "employee_share": "472.50",
+      "sort_order": 16
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 17,
+    "fields": {
+      "min_salary": "10750.01",
+      "max_salary": "11250.00",
+      "employee_share": "495.00",
+      "sort_order": 17
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 18,
+    "fields": {
+      "min_salary": "11250.01",
+      "max_salary": "11750.00",
+      "employee_share": "517.50",
+      "sort_order": 18
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 19,
+    "fields": {
+      "min_salary": "11750.01",
+      "max_salary": "12250.00",
+      "employee_share": "540.00",
+      "sort_order": 19
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 20,
+    "fields": {
+      "min_salary": "12250.01",
+      "max_salary": "12750.00",
+      "employee_share": "562.50",
+      "sort_order": 20
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 21,
+    "fields": {
+      "min_salary": "12750.01",
+      "max_salary": "13250.00",
+      "employee_share": "585.00",
+      "sort_order": 21
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 22,
+    "fields": {
+      "min_salary": "13250.01",
+      "max_salary": "13750.00",
+      "employee_share": "607.50",
+      "sort_order": 22
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 23,
+    "fields": {
+      "min_salary": "13750.01",
+      "max_salary": "14250.00",
+      "employee_share": "630.00",
+      "sort_order": 23
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 24,
+    "fields": {
+      "min_salary": "14250.01",
+      "max_salary": "14750.00",
+      "employee_share": "652.50",
+      "sort_order": 24
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 25,
+    "fields": {
+      "min_salary": "14750.01",
+      "max_salary": "15250.00",
+      "employee_share": "675.00",
+      "sort_order": 25
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 26,
+    "fields": {
+      "min_salary": "15250.01",
+      "max_salary": "15750.00",
+      "employee_share": "697.50",
+      "sort_order": 26
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 27,
+    "fields": {
+      "min_salary": "15750.01",
+      "max_salary": "16250.00",
+      "employee_share": "720.00",
+      "sort_order": 27
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 28,
+    "fields": {
+      "min_salary": "16250.01",
+      "max_salary": "16750.00",
+      "employee_share": "742.50",
+      "sort_order": 28
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 29,
+    "fields": {
+      "min_salary": "16750.01",
+      "max_salary": "17250.00",
+      "employee_share": "765.00",
+      "sort_order": 29
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 30,
+    "fields": {
+      "min_salary": "17250.01",
+      "max_salary": "17750.00",
+      "employee_share": "787.50",
+      "sort_order": 30
+    }
+  },
+  {
+    "model": "payroll.sssbracket",
+    "pk": 31,
+    "fields": {
+      "min_salary": "17750.01",
+      "max_salary": "9999999.99",
+      "employee_share": "800.00",
+      "sort_order": 31
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 1,
+    "fields": {
+      "range_label": "Up to ₱20,833.33",
+      "min_income": "0.00",
+      "max_income": "20833.33",
+      "base_tax": "0.00",
+      "percent_over": "0.0000",
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 2,
+    "fields": {
+      "range_label": "Over ₱20,833.33 to ₱33,333.33",
+      "min_income": "20833.34",
+      "max_income": "33333.33",
+      "base_tax": "0.00",
+      "percent_over": "0.2000",
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 3,
+    "fields": {
+      "range_label": "Over ₱33,333.33 to ₱66,666.66",
+      "min_income": "33333.34",
+      "max_income": "66666.66",
+      "base_tax": "3000.00",
+      "percent_over": "0.2500",
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 4,
+    "fields": {
+      "range_label": "Over ₱66,666.66 to ₱166,666.66",
+      "min_income": "66666.67",
+      "max_income": "166666.66",
+      "base_tax": "13000.00",
+      "percent_over": "0.3000",
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 5,
+    "fields": {
+      "range_label": "Over ₱166,666.66 to ₱666,666.66",
+      "min_income": "166666.67",
+      "max_income": "666666.66",
+      "base_tax": "49000.00",
+      "percent_over": "0.3200",
+      "sort_order": 5
+    }
+  },
+  {
+    "model": "payroll.taxbracket",
+    "pk": 6,
+    "fields": {
+      "range_label": "Over ₱666,666.66",
+      "min_income": "666666.67",
+      "max_income": null,
+      "base_tax": "241000.00",
+      "percent_over": "0.3500",
+      "sort_order": 6
+    }
+  }
+]

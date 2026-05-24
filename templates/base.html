@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payroll System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">Payroll System</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            {% if user.is_authenticated %}
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard/">Dashboard</a></li>
+                    {% if current_role == 'manager' or current_role == 'ops_manager' or current_role == 'super_manager' %}
+                        <li class="nav-item"><a class="nav-link" href="/employees/">Employees</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/attendance/">Attendance</a></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'attendance:leave_requests' %}">Leave</a></li>
+                    {% if current_role == 'ops_manager' or current_role == 'super_manager' %}
+                        <li class="nav-item"><a class="nav-link" href="/payroll/">Payroll</a></li>
+                    {% endif %}
+                    {% if current_role == 'worker' %}
+                        <li class="nav-item"><a class="nav-link" href="/attendance/">My Attendance</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/payroll/">My Payslip</a></li>
+                    {% endif %}
+                </ul>
+            {% endif %}
+            <ul class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <span class="navbar-text text-light me-3">Signed in as {{ user.username }}</span>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-..." crossorigin="anonymous"></script>
+<script>
+function showAppAlert(options) {
+    const icon = options.icon || 'info';
+    const title = options.title || (icon === 'success' ? 'Success' : icon === 'error' ? 'Error' : icon === 'warning' ? 'Warning' : 'Notice');
+    Swal.fire({
+        title: title,
+        text: options.text || '',
+        icon: icon,
+        confirmButtonText: options.confirmButtonText || 'OK',
+        timer: options.timer || null,
+        timerProgressBar: !!options.timer,
+        width: options.width || 600,
+        allowOutsideClick: options.allowOutsideClick !== undefined ? options.allowOutsideClick : true,
+    });
+}
+</script>
+{% if messages %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const messages = [
+        {% for message in messages %}
+        {
+            text: "{{ message|escapejs }}",
+            icon: "{% if 'success' in message.tags %}success{% elif 'error' in message.tags or 'danger' in message.tags %}error{% elif 'warning' in message.tags %}warning{% else %}info{% endif %}",
+        }{% if not forloop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    messages.forEach(function(message) {
+        showAppAlert({
+            text: message.text,
+            icon: message.icon,
+        });
+    });
+});
+</script>
+{% endif %}
+</body>
+</html>

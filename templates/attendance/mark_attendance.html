@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+    <h1 class="mb-0">Mark Attendance</h1>
+    <p class="text-muted">Choose a date and mark attendance for all active employees.</p>
+</div>
+<form method="post">
+    {% csrf_token %}
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label class="form-label" for="attendance_date">Date</label>
+            <input type="date" id="attendance_date" name="attendance_date" value="{{ selected_date }}" class="form-control" required>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Employee</th>
+                    <th>Absent</th>
+                    <th>Late</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Overtime</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in attendance_rows %}
+                    <tr>
+                        <td>
+                            <strong>{{ row.employee.name }}</strong><br>
+                            <small class="text-muted">{{ row.employee.position }}</small>
+                            <input type="hidden" name="employee_id" value="{{ row.employee.pk }}">
+                        </td>
+                        <td class="text-center align-middle">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="is_absent_{{ row.employee.pk }}" id="absent_{{ row.employee.pk }}" {% if row.attendance and row.attendance.is_absent %}checked{% endif %}>
+                            </div>
+                        </td>
+                        <td class="text-center align-middle">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="is_late_{{ row.employee.pk }}" id="late_{{ row.employee.pk }}" {% if row.attendance and row.attendance.is_late %}checked{% endif %}>
+                            </div>
+                        </td>
+                        <td>
+                            <input type="time" name="time_in_{{ row.employee.pk }}" value="{% if row.attendance and row.attendance.time_in %}{{ row.attendance.time_in }}{% endif %}" class="form-control">
+                        </td>
+                        <td>
+                            <input type="time" name="time_out_{{ row.employee.pk }}" value="{% if row.attendance and row.attendance.time_out %}{{ row.attendance.time_out }}{% endif %}" class="form-control">
+                        </td>
+                        <td>
+                            <input type="number" step="0.25" min="0" name="overtime_hours_{{ row.employee.pk }}" value="{% if row.attendance %}{{ row.attendance.overtime_hours }}{% else %}0{% endif %}" class="form-control">
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">There are no active employees to mark.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <a href="{% url 'attendance:attendance_list' %}" class="btn btn-outline-secondary">Back to records</a>
+        <button type="submit" class="btn btn-primary">Save Attendance</button>
+    </div>
+</form>
+{% endblock %}

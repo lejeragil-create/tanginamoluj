@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="mb-0">Attendance Records</h1>
+        <p class="text-muted mb-0">Filter by date or employee name.</p>
+    </div>
+    {% if can_manage_attendance %}
+    <a href="{% url 'attendance:mark_attendance' %}" class="btn btn-success">Mark Attendance</a>
+    {% endif %}
+</div>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="date" name="date" value="{{ selected_date }}" class="form-control" placeholder="Date">
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="employee" value="{{ employee_query }}" class="form-control" placeholder="Search employee name">
+    </div>
+    <div class="col-md-4 d-grid">
+        <button type="submit" class="btn btn-secondary">Filter</button>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Date</th>
+                <th>Employee</th>
+                <th>Time In</th>
+                <th>Time Out</th>
+                <th>Absent</th>
+                <th>Late</th>
+                <th>Overtime</th>
+                {% if can_manage_attendance %}
+                <th class="text-center">Actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.employee.name }}</td>
+                    <td>{{ record.time_in|default:'-' }}</td>
+                    <td>{{ record.time_out|default:'-' }}</td>
+                    <td>{{ record.is_absent|yesno:'Yes,No' }}</td>
+                    <td>{{ record.is_late|yesno:'Yes,No' }}</td>
+                    <td>{{ record.overtime_hours }}</td>
+                    {% if can_manage_attendance %}
+                    <td class="text-center">
+                        <a href="{% url 'attendance:edit_attendance' record.pk %}" class="btn btn-sm btn-primary me-1">Edit</a>
+                        <a href="{% url 'attendance:delete_attendance' record.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                    {% endif %}
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="{% if can_manage_attendance %}8{% else %}7{% endif %}" class="text-center">No attendance records found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% if page_obj.has_other_pages %}
+<nav aria-label="Attendance pagination">
+    <ul class="pagination justify-content-center mt-4">
+        <li class="page-item{% if not page_obj.has_previous %} disabled{% endif %}">
+            {% if page_obj.has_previous %}
+                <a class="page-link" href="?date={{ selected_date }}&employee={{ employee_query|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
+            {% else %}
+                <span class="page-link">Previous</span>
+            {% endif %}
+        </li>
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+            {% elif num <= page_obj.number|add:'2' and num >= page_obj.number|add:'-2' %}
+                <li class="page-item"><a class="page-link" href="?date={{ selected_date }}&employee={{ employee_query|urlencode }}&page={{ num }}">{{ num }}</a></li>
+            {% elif num == 1 or num == page_obj.paginator.num_pages %}
+                <li class="page-item"><a class="page-link" href="?date={{ selected_date }}&employee={{ employee_query|urlencode }}&page={{ num }}">{{ num }}</a></li>
+            {% elif num == page_obj.number|add:'-3' or num == page_obj.number|add:'3' %}
+                <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            {% endif %}
+        {% endfor %}
+        <li class="page-item{% if not page_obj.has_next %} disabled{% endif %}">
+            {% if page_obj.has_next %}
+                <a class="page-link" href="?date={{ selected_date }}&employee={{ employee_query|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
+            {% else %}
+                <span class="page-link">Next</span>
+            {% endif %}
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
